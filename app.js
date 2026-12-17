@@ -17,6 +17,54 @@ const examCatalog = {
                 title: 'វិញ្ញាសាទី ២',
                 duration: 90,
                 getData: () => (typeof generalSet2 !== 'undefined') ? generalSet2 : []
+            },
+            {
+                id: 'general-set3',
+                title: 'វិញ្ញាសាទី ៣',
+                duration: 90,
+                getData: () => (typeof generalSet3 !== 'undefined') ? generalSet3 : []
+            },
+            {
+                id: 'general-set4',
+                title: 'វិញ្ញាសាទី ៤',
+                duration: 90,
+                getData: () => (typeof generalSet4 !== 'undefined') ? generalSet4 : []
+            },
+            {
+                id: 'general-set5',
+                title: 'វិញ្ញាសាទី ៥',
+                duration: 90,
+                getData: () => (typeof generalSet5 !== 'undefined') ? generalSet5 : []
+            },
+            {
+                id: 'general-set6',
+                title: 'វិញ្ញាសាទី ៦',
+                duration: 90,
+                getData: () => (typeof generalSet6 !== 'undefined') ? generalSet6 : []
+            },
+            {
+                id: 'general-set7',
+                title: 'វិញ្ញាសាទី ៧',
+                duration: 90,
+                getData: () => (typeof generalSet7 !== 'undefined') ? generalSet7 : []
+            },
+            {
+                id: 'general-set8',
+                title: 'វិញ្ញាសាទី ៨',
+                duration: 90,
+                getData: () => (typeof generalSet8 !== 'undefined') ? generalSet8 : []
+            },
+            {
+                id: 'general-set9',
+                title: 'វិញ្ញាសាទី ៩',
+                duration: 90,
+                getData: () => (typeof generalSet9 !== 'undefined') ? generalSet9 : []
+            },
+            {
+                id: 'general-set10',
+                title: 'វិញ្ញាសាទី ១០',
+                duration: 90,
+                getData: () => (typeof generalSet10 !== 'undefined') ? generalSet10 : []
             }
         ]
     },
@@ -26,7 +74,7 @@ const examCatalog = {
             {
                 id: 'law-set1',
                 title: 'វិញ្ញាសាទី ១',
-                duration: 5,
+                duration: 90,
                 getData: () => (typeof lawSet1 !== 'undefined') ? lawSet1 : []
             }
         ]
