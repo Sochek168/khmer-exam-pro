@@ -1,0 +1,713 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #4f46e5;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 45%, #ede9fe 100%);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Kantumruy Pro', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 24px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    line-height: 1.65;
+}
+
+.container {
+    width: 100%;
+    max-width: 820px;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 36px;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    margin: 10px 0 60px 0;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden { display: none !important; }
+
+/* ===== Hero Banner ===== */
+.hero-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #3730a3 100%);
+    padding: 36px 28px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 18px 36px -10px rgba(30, 58, 138, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-banner::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: table;
+    margin: 0 auto 14px auto;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fde68a;
+    border: 1px solid rgba(253, 230, 138, 0.35);
+    backdrop-filter: blur(6px);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 999px;
+}
+
+.hero-banner h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.hero-banner .subtitle {
+    color: #dbeafe;
+    margin-bottom: 22px;
+    font-size: 0.98rem;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.h-stat {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: #f8fafc;
+}
+
+/* Login Card */
+.login-card {
+    background: #f8fafc;
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    padding: 28px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #334155;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.96rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-main);
+    background-color: #ffffff;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+/* កាតមុខវិជ្ជា (Category Cards) */
+.category-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.category-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    position: relative;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+}
+
+.card-blue:hover {
+    border-color: #2563eb;
+    background: #f8fbff;
+    box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.22);
+}
+
+.card-purple:hover {
+    border-color: #7c3aed;
+    background: #faf7ff;
+    box-shadow: 0 14px 28px -8px rgba(124, 58, 237, 0.22);
+}
+
+.card-amber:hover {
+    border-color: #d97706;
+    background: #fffdf5;
+    box-shadow: 0 14px 28px -8px rgba(217, 119, 6, 0.22);
+}
+
+.cat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    flex-shrink: 0;
+}
+
+.cat-icon.blue { background: #eff6ff; border: 1px solid #bfdbfe; }
+.cat-icon.purple { background: #f5f3ff; border: 1px solid #ddd6fe; }
+.cat-icon.amber { background: #fffbeb; border: 1px solid #fde68a; }
+
+.cat-info {
+    flex: 1;
+}
+
+.cat-info h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.cat-info p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.cat-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 11px;
+    border-radius: 999px;
+}
+
+.blue-badge { background: #dbeafe; color: #1d4ed8; }
+.purple-badge { background: #ede9fe; color: #6d28d9; }
+.amber-badge { background: #fef3c7; color: #b45309; }
+
+.cat-arrow {
+    font-size: 1.25rem;
+    color: #94a3b8;
+    font-weight: 700;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.category-card:hover .cat-arrow { transform: translateX(4px); }
+.card-blue:hover .cat-arrow { color: #2563eb; }
+.card-purple:hover .cat-arrow { color: #7c3aed; }
+.card-amber:hover .cat-arrow { color: #d97706; }
+
+/* ជំហានទី ២៖ បញ្ជីវិញ្ញាសាក្នុងមុខវិជ្ជា */
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px dashed #cbd5e1;
+}
+
+.step-header h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+}
+
+.btn-back {
+    background: #ffffff;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.btn-back:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    transform: none;
+    box-shadow: none;
+}
+
+.exam-list-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.exam-item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border: 1.5px solid var(--border-color);
+    border-radius: 14px;
+    padding: 16px 20px;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.exam-item-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.14);
+}
+
+.exam-item-info h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.exam-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+
+.btn-start-exam {
+    padding: 10px 20px;
+    font-size: 0.92rem;
+    white-space: nowrap;
+}
+
+/* ប៊ូតុងទូទៅ */
+button {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #ffffff;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38);
+}
+
+button:active { transform: translateY(0); }
+.btn-full { width: 100%; }
+
+.btn-submit {
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+    margin-top: 12px;
+}
+
+.btn-submit:hover { box-shadow: 0 10px 24px rgba(22, 163, 74, 0.38); }
+
+button.btn-secondary {
+    background: linear-gradient(135deg, #475569 0%, #334155 100%);
+    box-shadow: 0 4px 12px rgba(51, 65, 85, 0.22);
+    margin-top: 24px;
+}
+
+/* Sticky Header + Progress Bar */
+.quiz-header {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    padding: 18px 22px;
+    margin: -10px -10px 28px -10px;
+    border-radius: 16px;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.quiz-header h2 {
+    font-size: 1.18rem;
+    color: var(--text-main);
+}
+
+.sub-info {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.timer-badge {
+    background: #fef2f2;
+    color: var(--danger);
+    border: 1.5px solid #fecaca;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.08rem;
+    letter-spacing: 0.5px;
+}
+
+.timer-warning {
+    animation: pulseRed 1s infinite;
+}
+
+@keyframes pulseRed {
+    0%, 100% { background: #fef2f2; transform: scale(1); }
+    50% { background: #fee2e2; transform: scale(1.04); }
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+/* កាតសំណួរ */
+.question-card {
+    background: #ffffff;
+    border: 1.5px solid var(--border-color);
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 22px;
+    transition: all 0.2s ease;
+}
+
+.question-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+}
+
+.question-category {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--primary-dark);
+    border: 1px solid #dbeafe;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.question-title {
+    font-weight: 600;
+    font-size: 1.08rem;
+    color: var(--text-main);
+    margin-bottom: 18px;
+}
+
+/* ជម្រើសចម្លើយ ក ខ គ ឃ */
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.98rem;
+    color: #334155;
+    transition: all 0.18s ease;
+}
+
+.option-label:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    transform: translateX(4px);
+}
+
+.option-label input[type="radio"] {
+    display: none;
+}
+
+.option-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+
+.option-label:has(input[type="radio"]:checked) {
+    background: #eff6ff;
+    border-color: var(--primary);
+    color: #1e3a8a;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.12);
+}
+
+.option-label:has(input[type="radio"]:checked) .option-letter {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* លទ្ធផល និងស្ថិតិ */
+.score-box {
+    text-align: center;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+    border: 2px solid #bfdbfe;
+    padding: 36px 24px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.result-badge {
+    display: inline-block;
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.score-number {
+    font-size: 3.4rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 8px 0 4px 0;
+    line-height: 1.1;
+}
+
+.score-percent {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 8px;
+}
+
+#score-comment {
+    color: #334155;
+    font-weight: 600;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1.5px dashed #bfdbfe;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 12px 10px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1.5px solid #e2e8f0;
+}
+
+.stat-num {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.correct-stat .stat-num { color: #16a34a; }
+.wrong-stat .stat-num { color: #dc2626; }
+.skip-stat .stat-num { color: #64748b; }
+
+/* ប៊ូតុងច្រោះមើលចម្លើយ (Filter Buttons) */
+.review-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.review-heading {
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+    border-left: 4px solid var(--primary);
+    padding-left: 12px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1.5px solid #cbd5e1;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+.filter-btn:hover {
+    background: #e2e8f0;
+    transform: none;
+    box-shadow: none;
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.review-card {
+    padding: 22px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--border-color);
+    border-left-width: 6px;
+    background: #ffffff;
+}
+
+.review-card.correct {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-left-color: var(--success);
+}
+
+.review-card.wrong {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: var(--danger);
+}
+
+.explanation {
+    margin-top: 12px;
+    font-size: 0.94rem;
+    color: #334155;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px dashed #cbd5e1;
+}
+
+/* ប៊ូតុងឡើងលើ */
+#back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+@media (max-width: 600px) {
+    .container { padding: 20px 14px; border-radius: 18px; }
+    .hero-banner { padding: 28px 18px; }
+    .hero-banner h1 { font-size: 1.55rem; }
+    .login-card { padding: 20px 14px; }
+    .exam-item-card { flex-direction: column; align-items: flex-start; }
+    .btn-start-exam { width: 100%; }
+    .score-number { font-size: 2.7rem; }
+    .stats-grid { grid-template-columns: 1fr; gap: 8px; }
+    #back-to-top { bottom: 16px; right: 16px; width: 42px; height: 42px; }
+}

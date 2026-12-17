@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធប្រឡងសាកល្បងក្របខណ្ឌ - Pro Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- ផ្នែកទី ១៖ ចូលប្រឡង និងជ្រើសរើសមុខវិជ្ជា -->
+    <div id="login-section">
+        <div class="hero-banner">
+            <div class="hero-badge">🇰🇭 ប្រព័ន្ធត្រៀមប្រឡងមន្ត្រីរាជការ</div>
+            <h1>ប្រព័ន្ធប្រឡងសាកល្បងក្របខណ្ឌ</h1>
+            <p class="subtitle">វាស់ស្ទង់សមត្ថភាពរបស់អ្នកជាមួយវិញ្ញាសាគំរូស្តង់ដារ ដូចការប្រឡងពិតប្រាកដ!</p>
+            
+            <div class="hero-stats">
+                <div class="h-stat">📚 <strong>១០០+</strong> សំណួរ</div>
+                <div class="h-stat">⏱ <strong>កំណត់ម៉ោង</strong> ពិត</div>
+                <div class="h-stat">💡 <strong>ពន្យល់</strong> លម្អិត</div>
+            </div>
+        </div>
+        
+        <div class="login-card">
+            <label for="username" class="form-label">👤 ឈ្មោះបេក្ខជន</label>
+            <input type="text" id="username" placeholder="វាយឈ្មោះរបស់អ្នកនៅទីនេះ... (ឧ. ភឿន សុចិ)">
+
+            <!-- ជំហានទី ១៖ កាតមុខវិជ្ជាដាច់ដោយឡែក -->
+            <div id="category-step">
+                <label class="form-label">🎯 ជ្រើសរើសផ្នែកមុខវិជ្ជាដែលអ្នកចង់ប្រឡង</label>
+                <div class="category-grid">
+                    <div class="category-card card-blue" onclick="openCategory('general')">
+                        <div class="cat-icon blue">📖</div>
+                        <div class="cat-info">
+                            <h3>វប្បធម៌ទូទៅ</h3>
+                            <p>ប្រវត្តិសាស្ត្រ ភូមិសាស្ត្រ អក្សរសិល្ប៍ បេតិកភណ្ឌ</p>
+                            <span class="cat-badge blue-badge">២ វិញ្ញាសា • ចុចដើម្បីជ្រើស</span>
+                        </div>
+                        <div class="cat-arrow">➜</div>
+                    </div>
+
+                    <div class="category-card card-purple" onclick="openCategory('law')">
+                        <div class="cat-icon purple">⚖️</div>
+                        <div class="cat-info">
+                            <h3>ច្បាប់ និងរដ្ឋបាល</h3>
+                            <p>រដ្ឋធម្មនុញ្ញ លក្ខន្តិកៈមន្ត្រីរាជការ រដ្ឋបាលសាធារណៈ</p>
+                            <span class="cat-badge purple-badge">១ វិញ្ញាសា • ចុចដើម្បីជ្រើស</span>
+                        </div>
+                        <div class="cat-arrow">➜</div>
+                    </div>
+
+                    <div class="category-card card-amber" onclick="openCategory('iq')">
+                        <div class="cat-icon amber">🧠</div>
+                        <div class="cat-info">
+                            <h3>IQ និងតក្កវិទ្យា</h3>
+                            <p>លំហាត់គិតវិភាគ គណិតវិទ្យា និងតក្កវិទ្យារហ័ស</p>
+                            <span class="cat-badge amber-badge">១ វិញ្ញាសា • ចុចដើម្បីជ្រើស</span>
+                        </div>
+                        <div class="cat-arrow">➜</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ជំហានទី ២៖ បញ្ជីវិញ្ញាសានៅក្នុងមុខវិជ្ជាដែលបានជ្រើស -->
+            <div id="exam-list-step" class="hidden">
+                <div class="step-header">
+                    <button type="button" class="btn-back" onclick="backToCategories()">← ត្រឡប់ក្រោយ</button>
+                    <h3 id="selected-category-title">មុខវិជ្ជា</h3>
+                </div>
+                <div id="exam-cards-container" class="exam-list-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ផ្នែកទី ២៖ សំណួរប្រឡង -->
+    <div id="quiz-section" class="hidden">
+        <div class="quiz-header">
+            <div class="header-top">
+                <div>
+                    <h2 id="welcome-msg"></h2>
+                    <span class="sub-info" id="exam-title-display"></span>
+                </div>
+                <div class="timer-badge" id="timer-display">⏱ 00:00</div>
+            </div>
+            
+            <div class="progress-wrapper">
+                <div class="progress-info">
+                    <span>វឌ្ឍនភាពនៃការឆ្លើយ</span>
+                    <span id="progress-text">0 / 0 សំណួរ</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="questions-container"></div>
+
+        <button onclick="submitQuiz()" class="btn-full btn-submit">
+            ✅ បញ្ជូនចម្លើយ និងមើលពិន្ទុ
+        </button>
+    </div>
+
+    <!-- ផ្នែកទី ៣៖ លទ្ធផល និងការពន្យល់ -->
+    <div id="result-section" class="hidden">
+        <div class="score-box">
+            <div class="result-badge">លទ្ធផលផ្លូវការ</div>
+            <h2>សូមអបអរសាទរ <span id="result-name"></span>!</h2>
+            <div class="score-number" id="score-display"></div>
+            <div class="score-percent" id="score-percent"></div>
+            <p id="score-comment"></p>
+
+            <!-- ប្រអប់ស្ថិតិលម្អិត -->
+            <div class="stats-grid">
+                <div class="stat-item correct-stat">
+                    <span class="stat-num" id="stat-correct">0</span>
+                    <span class="stat-label">✅ ឆ្លើយត្រូវ</span>
+                </div>
+                <div class="stat-item wrong-stat">
+                    <span class="stat-num" id="stat-wrong">0</span>
+                    <span class="stat-label">❌ ឆ្លើយខុស</span>
+                </div>
+                <div class="stat-item skip-stat">
+                    <span class="stat-num" id="stat-skip">0</span>
+                    <span class="stat-label">⚪ មិនបានឆ្លើយ</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-header-bar">
+            <h3 class="review-heading" style="margin-bottom: 0;">📝 ការពិនិត្យ និងពន្យល់ចម្លើយលម្អិត</h3>
+            <div class="filter-buttons">
+                <button type="button" class="filter-btn active" onclick="filterReviews('all', this)">ទាំងអស់</button>
+                <button type="button" class="filter-btn" onclick="filterReviews('correct', this)">ត្រូវ</button>
+                <button type="button" class="filter-btn" onclick="filterReviews('wrong', this)">ខុស/រំលង</button>
+            </div>
+        </div>
+
+        <div id="review-container"></div>
+
+        <button onclick="restartQuiz()" class="btn-secondary btn-full">
+            🔄 ត្រឡប់ទៅជ្រើសរើសវិញ្ញាសាផ្សេង
+        </button>
+    </div>
+</div>
+
+<!-- ប៊ូតុងឡើងលើ -->
+<button id="back-to-top" onclick="scrollToTop()" title="ឡើងលើ">↑</button>
+
+<!-- ១. ផ្ទុកឯកសារវិញ្ញាសា -->
+<script src="exams/general/general-set1.js"></script>
+<script src="exams/general/general-set2.js"></script>
+<script src="exams/law/law-set1.js"></script>
+<script src="exams/iq/iq-set1.js"></script>
+
+<!-- ២. ផ្ទុកកូដដំណើរការកម្មវិធីមេ -->
+<script src="app.js"></script>
+
+</body>
+</html>
