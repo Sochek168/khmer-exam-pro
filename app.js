@@ -89,6 +89,15 @@ const examCatalog = {
                 getData: () => (typeof iqSet1 !== 'undefined') ? iqSet1 : []
             }
         ]
+    },
+    policeDocs: {
+        title: '👮 ឯកសារត្រៀមប្រឡងនិស្សិត និងសិស្សនគរបាល',
+        isPdf: true,
+        exams: Array.from({ length: 20 }, (_, i) => ({
+            id: `police-pdf-${i + 1}`,
+            title: `ឯកសារត្រៀមប្រឡងនគរបាល ឈុតទី ${i + 1}`,
+            file: `documents/police/police-doc${i + 1}.pdf`
+        }))
     }
 };
 
@@ -98,7 +107,7 @@ let activeQuizData = [];
 let timerInterval;
 let timeLeft = 300;
 
-// បើកមើលបញ្ជីវិញ្ញាសាក្នុងមុខវិជ្ជាណាមួយ
+// បើកមើលបញ្ជីវិញ្ញាសា ឬឯកសារ PDF ក្នុងមុខវិជ្ជាណាមួយ
 function openCategory(categoryKey) {
     const category = examCatalog[categoryKey];
     if (!category) return;
@@ -111,21 +120,38 @@ function openCategory(categoryKey) {
     listContainer.innerHTML = '';
 
     category.exams.forEach((exam) => {
-        const count = exam.getData().length;
         const card = document.createElement('div');
         card.className = 'exam-item-card';
-        card.innerHTML = `
-            <div class="exam-item-info">
-                <h4>${exam.title}</h4>
-                <div class="exam-meta">
-                    <span>📝 ${count} សំណួរ</span>
-                    <span>⏱ ${exam.duration} នាទី</span>
+
+        if (category.isPdf) {
+            // បង្ហាញសម្រាប់ឯកសារ PDF
+            card.innerHTML = `
+                <div class="exam-item-info">
+                    <h4>${exam.title}</h4>
+                    <div class="exam-meta">
+                        <span>📄 ឯកសារ PDF</span>
+                    </div>
                 </div>
-            </div>
-            <button type="button" class="btn-start-exam" onclick="startExam('${categoryKey}', '${exam.id}')">
-                ចាប់ផ្តើមប្រឡង ➜
-            </button>
-        `;
+                <a href="${exam.file}" target="_blank" class="btn-start-exam" style="text-decoration: none; display: inline-block; text-align: center;">
+                    បើកមើល / ទាញយក ➜
+                </a>
+            `;
+        } else {
+            // បង្ហាញសម្រាប់សំណួរប្រឡងធម្មតា
+            const count = exam.getData().length;
+            card.innerHTML = `
+                <div class="exam-item-info">
+                    <h4>${exam.title}</h4>
+                    <div class="exam-meta">
+                        <span>📝 ${count} សំណួរ</span>
+                        <span>⏱ ${exam.duration} នាទី</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-start-exam" onclick="startExam('${categoryKey}', '${exam.id}')">
+                    ចាប់ផ្តើមប្រឡង ➜
+                </button>
+            `;
+        }
         listContainer.appendChild(card);
     });
 }
