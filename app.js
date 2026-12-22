@@ -93,11 +93,24 @@ const examCatalog = {
     policeDocs: {
         title: '👮 ឯកសារត្រៀមប្រឡងនិស្សិត និងសិស្សនគរបាល',
         isPdf: true,
-        exams: Array.from({ length: 20 }, (_, i) => ({
-            id: `police-pdf-${i + 1}`,
-            title: `ឯកសារត្រៀមប្រឡងនគរបាល ឈុតទី ${i + 1}`,
-            file: `documents/police/police-doc${i + 1}.pdf`
-        }))
+        subCategories: [
+            {
+                title: '📘 ចំណេះដឹងទូទៅ (១៥ វិញ្ញាសា)',
+                exams: Array.from({ length: 15 }, (_, i) => ({
+                    id: `p-gen-${i + 1}`,
+                    title: `វិញ្ញាសាទី ${i + 1}៖ ចំណេះដឹងទូទៅ`,
+                    file: `documents/police/general/gen-doc${i + 1}.pdf`
+                }))
+            },
+            {
+                title: '👮 ចំណេះដឹងទូទៅទាក់ទងនឹងកិច្ចការនគរបាល (២០ វិញ្ញាសា)',
+                exams: Array.from({ length: 20 }, (_, i) => ({
+                    id: `police-pdf-${i + 1}`,
+                    title: `វិញ្ញាសាទី ${i + 1}៖ ចំណេះដឹងទូទៅទាក់ទងនឹងកិច្ចការនគរបាល`,
+                    file: `documents/police/police-affairs/police-doc${i + 1}.pdf`
+                }))
+            }
+        ]
     }
 };
 
@@ -107,7 +120,7 @@ let activeQuizData = [];
 let timerInterval;
 let timeLeft = 300;
 
-// បើកមើលបញ្ជីវិញ្ញាសា ឬឯកសារ PDF ក្នុងមុខវិជ្ជាណាមួយ
+// បើកមើលបញ្ជីវិញ្ញាសា ឬកាត Sub-categories ទាំង ២ ក្នុងមុខវិជ្ជាណាមួយ
 function openCategory(categoryKey) {
     const category = examCatalog[categoryKey];
     if (!category) return;
@@ -116,42 +129,107 @@ function openCategory(categoryKey) {
     document.getElementById('exam-list-step').classList.remove('hidden');
     document.getElementById('selected-category-title').innerText = category.title;
 
+    // កែប៊ូតុង «ត្រឡប់ក្រោយ» ឱ្យត្រឡប់ទៅមុខវិជ្ជាដើមវិញ
+    const backBtn = document.querySelector('#exam-list-step .btn-back');
+    if (backBtn) {
+        backBtn.setAttribute('onclick', 'backToCategories()');
+    }
+
     const listContainer = document.getElementById('exam-cards-container');
     listContainer.innerHTML = '';
 
+    // ករណីមាន Sub-categories (ផ្នែកនគរបាល) -> បង្ហាញកាត ២ នៅជិតគ្នា
+    if (category.subCategories) {
+        const subGrid = document.createElement('div');
+        subGrid.className = 'sub-category-grid';
+
+        category.subCategories.forEach((sub, index) => {
+            const subCard = document.createElement('div');
+            subCard.className = 'sub-category-card';
+            const docCount = sub.exams ? sub.exams.length : 0;
+            subCard.innerHTML = `
+                <div class="sub-cat-icon">${index === 0 ? '📘' : '👮'}</div>
+                <div class="sub-cat-info">
+                    <h4>${sub.title.replace(/^📘\s*|^👮\s*/, '')}</h4>
+                    <span class="sub-cat-badge">📄 ${docCount} ឯកសារ PDF • ចុចដើម្បីមើល</span>
+                </div>
+                <div class="sub-cat-arrow">➜</div>
+            `;
+            subCard.onclick = () => openSubCategory(categoryKey, index);
+            subGrid.appendChild(subCard);
+        });
+
+        listContainer.appendChild(subGrid);
+        return;
+    }
+
+    // ករណីសំណួរប្រឡងធម្មតា (វប្បធម៌ទូទៅ, ច្បាប់, IQ)
     category.exams.forEach((exam) => {
+        const count = exam.getData().length;
+        const card = document.createElement('div');
+        card.className = 'exam-item-card';
+        card.innerHTML = `
+            <div class="exam-item-info">
+                <h4>${exam.title}</h4>
+                <div class="exam-meta">
+                    <span>📝 ${count} សំណួរ</span>
+                    <span>⏱ ${exam.duration} នាទី</span>
+                </div>
+            </div>
+            <button type="button" class="btn-start-exam" onclick="startExam('${categoryKey}', '${exam.id}')">
+                ចាប់ផ្តើមប្រឡង ➜
+            </button>
+        `;
+        listContainer.appendChild(card);
+    });
+}
+
+// បើកបង្ហាញឯកសារ PDF នៅពេលចុចលើកាតណាមួយក្នុងចំណោម ២
+function openSubCategory(categoryKey, subIndex) {
+    const category = examCatalog[categoryKey];
+    const sub = category.subCategories[subIndex];
+    if (!sub) return;
+
+    document.getElementById('selected-category-title').innerText = sub.title;
+
+    // កែប៊ូតុង «ត្រឡប់ក្រោយ» ឱ្យត្រឡប់ទៅជ្រើសរើសផ្នែកទាំង ២ វិញ
+    const backBtn = document.querySelector('#exam-list-step .btn-back');
+    if (backBtn) {
+        backBtn.setAttribute('onclick', `openCategory('${categoryKey}')`);
+    }
+
+    const listContainer = document.getElementById('exam-cards-container');
+    listContainer.innerHTML = '';
+
+    if (!sub.exams || sub.exams.length === 0) {
+        listContainer.innerHTML = '<div class="empty-doc-msg">មិនទាន់មានឯកសារ PDF នៅឡើយទេ...</div>';
+        return;
+    }
+
+    sub.exams.forEach(exam => {
         const card = document.createElement('div');
         card.className = 'exam-item-card';
 
-        if (category.isPdf) {
-            // បង្ហាញសម្រាប់ឯកសារ PDF
-            card.innerHTML = `
-                <div class="exam-item-info">
-                    <h4>${exam.title}</h4>
-                    <div class="exam-meta">
-                        <span>📄 ឯកសារ PDF</span>
-                    </div>
+        // បង្កើតតំណភ្ជាប់ពេញលេញសម្រាប់ Google Docs Viewer (ដើម្បីបើកអានបានលើទូរស័ព្ទ)
+        const fullPdfUrl = `${window.location.origin}/${exam.file}`;
+        const viewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(fullPdfUrl)}&embedded=true`;
+
+        card.innerHTML = `
+            <div class="exam-item-info">
+                <h4>${exam.title}</h4>
+                <div class="exam-meta">
+                    <span>📄 ឯកសារ PDF</span>
                 </div>
-                <a href="${exam.file}" target="_blank" class="btn-start-exam" style="text-decoration: none; display: inline-block; text-align: center;">
-                    បើកមើល / ទាញយក ➜
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="${viewerUrl}" target="_blank" class="btn-start-exam" style="text-decoration: none; display: inline-block; text-align: center;">
+                    👁 បើកអានផ្ទាល់
                 </a>
-            `;
-        } else {
-            // បង្ហាញសម្រាប់សំណួរប្រឡងធម្មតា
-            const count = exam.getData().length;
-            card.innerHTML = `
-                <div class="exam-item-info">
-                    <h4>${exam.title}</h4>
-                    <div class="exam-meta">
-                        <span>📝 ${count} សំណួរ</span>
-                        <span>⏱ ${exam.duration} នាទី</span>
-                    </div>
-                </div>
-                <button type="button" class="btn-start-exam" onclick="startExam('${categoryKey}', '${exam.id}')">
-                    ចាប់ផ្តើមប្រឡង ➜
-                </button>
-            `;
-        }
+                <a href="${exam.file}" download class="btn-start-exam" style="text-decoration: none; display: inline-block; text-align: center; background: #475569;">
+                    ⬇ ទាញយក
+                </a>
+            </div>
+        `;
         listContainer.appendChild(card);
     });
 }
