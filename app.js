@@ -208,30 +208,53 @@ function openSubCategory(categoryKey, subIndex) {
 
     sub.exams.forEach(exam => {
         const card = document.createElement('div');
-        card.className = 'exam-item-card';
-
-        // បង្កើតតំណភ្ជាប់ពេញលេញសម្រាប់ Google Docs Viewer (ដើម្បីបើកអានបានលើទូរស័ព្ទ)
-        const fullPdfUrl = `${window.location.origin}/${exam.file}`;
-        const viewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(fullPdfUrl)}&embedded=true`;
-
+        card.className = 'exam-item-card pdf-card';
         card.innerHTML = `
             <div class="exam-item-info">
                 <h4>${exam.title}</h4>
                 <div class="exam-meta">
-                    <span>📄 ឯកសារ PDF</span>
+                    <span class="pdf-tag">📄 ឯកសារ PDF</span>
                 </div>
             </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <a href="${viewerUrl}" target="_blank" class="btn-start-exam" style="text-decoration: none; display: inline-block; text-align: center;">
+            <div class="pdf-btn-group">
+                <button type="button" class="btn-view-pdf" onclick="openPdfModal('${exam.title.replace(/'/g, "\\'")}', '${exam.file}')">
                     👁 បើកអានផ្ទាល់
-                </a>
-                <a href="${exam.file}" download class="btn-start-exam" style="text-decoration: none; display: inline-block; text-align: center; background: #475569;">
+                </button>
+                <a href="${exam.file}" download class="btn-download-pdf">
                     ⬇ ទាញយក
                 </a>
             </div>
         `;
         listContainer.appendChild(card);
     });
+}
+
+// បើកផ្ទាំងអាន PDF ផ្ទាល់ក្នុងវេបសាយ (មិនលោតសួរ Email)
+function openPdfModal(title, fileUrl) {
+    const modal = document.getElementById('pdf-modal');
+    const frame = document.getElementById('pdf-modal-frame');
+    const titleEl = document.getElementById('pdf-modal-title');
+    const downloadEl = document.getElementById('pdf-modal-download');
+
+    titleEl.innerText = title;
+    downloadEl.href = fileUrl;
+
+    // ប្រើ Google Docs Viewer នៅក្នុង iframe (បើកលើវេបសាយផ្ទាល់ មិនលោតសួរ Email)
+    const fullPdfUrl = `${window.location.origin}/${fileUrl}`;
+    const viewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(fullPdfUrl)}&embedded=true`;
+    frame.src = viewerUrl;
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+// បិទផ្ទាំងអាន PDF
+function closePdfModal() {
+    const modal = document.getElementById('pdf-modal');
+    const frame = document.getElementById('pdf-modal-frame');
+    frame.src = '';
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
 }
 
 // ត្រឡប់ទៅជ្រើសរើសមុខវិជ្ជាវិញ

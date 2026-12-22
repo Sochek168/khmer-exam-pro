@@ -169,6 +169,20 @@
 <!-- ប៊ូតុងឡើងលើ -->
 <button id="back-to-top" onclick="scrollToTop()" title="ឡើងលើ">↑</button>
 
+<!-- ផ្ទាំងបើកអាន PDF ផ្ទាល់ក្នុងវេបសាយ (មិនលោតសួរ Email) -->
+<div id="pdf-modal" class="pdf-modal hidden">
+    <div class="pdf-modal-content">
+        <div class="pdf-modal-header">
+            <h4 id="pdf-modal-title">ឯកសារ PDF</h4>
+            <div class="pdf-modal-actions">
+                <a id="pdf-modal-download" href="#" download class="pdf-action-btn download">⬇ ទាញយក</a>
+                <button type="button" class="pdf-action-btn close" onclick="closePdfModal()">✖ បិទ</button>
+            </div>
+        </div>
+        <iframe id="pdf-modal-frame" src="" frameborder="0"></iframe>
+    </div>
+</div>
+
 <!-- ១. ផ្ទុកឯកសារវិញ្ញាសា -->
 <script src="exams/general/general-set1.js"></script>
 <script src="exams/general/general-set2.js"></script>

@@ -465,14 +465,18 @@ input[type="text"]:focus {
 .step-header {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     margin-bottom: 18px;
     padding-bottom: 14px;
     border-bottom: 1.5px dashed #cbd5e1;
+    flex-wrap: wrap;
 }
 
 .step-header h3 {
-    font-size: 1.15rem;
+    flex: 1;
+    min-width: 180px;
+    font-size: 1.12rem;
+    line-height: 1.45;
     color: var(--text-main);
 }
 
@@ -484,6 +488,8 @@ input[type="text"]:focus {
     font-size: 0.88rem;
     border-radius: 10px;
     box-shadow: none;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .btn-back:hover {
@@ -491,6 +497,77 @@ input[type="text"]:focus {
     border-color: #94a3b8;
     transform: none;
     box-shadow: none;
+}
+
+/* ===== កាតបំបែកជា ២ ផ្នែកនៅជិតគ្នា (Grid 2 ជួរឈរ) ===== */
+.sub-category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.sub-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 2px solid #d1fae5;
+    border-radius: 16px;
+    padding: 24px 16px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    position: relative;
+}
+
+.sub-category-card:hover {
+    border-color: #10b981;
+    background: #f0fdf4;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.25);
+}
+
+.sub-cat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: #ecfdf5;
+    border: 1.5px solid #a7f3d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.sub-cat-info h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    line-height: 1.45;
+}
+
+.sub-cat-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #d1fae5;
+    color: #047857;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.sub-cat-arrow {
+    font-size: 1.15rem;
+    color: #10b981;
+    font-weight: 700;
+    transition: transform 0.2s ease;
+}
+
+.sub-category-card:hover .sub-cat-arrow {
+    transform: translateX(4px);
 }
 
 .exam-list-grid {
@@ -535,6 +612,154 @@ input[type="text"]:focus {
     padding: 10px 20px;
     font-size: 0.92rem;
     white-space: nowrap;
+}
+
+/* ===== ម៉ូដកាត និងប៊ូតុង PDF ថ្មី (ស្អាត ច្បាស់ លើទូរស័ព្ទ) ===== */
+.pdf-card {
+    border: 1.5px solid #e2e8f0;
+    border-left: 4px solid #10b981;
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.pdf-card:hover {
+    border-color: #10b981;
+    box-shadow: 0 10px 22px -6px rgba(16, 185, 129, 0.18);
+}
+
+.pdf-tag {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #047857;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.78rem;
+}
+
+.pdf-btn-group {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-view-pdf,
+.btn-download-pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-view-pdf {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-view-pdf:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.btn-download-pdf {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: none;
+}
+
+.btn-download-pdf:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* ===== ផ្ទាំងបើកអាន PDF (Modal Viewer) ===== */
+.pdf-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.pdf-modal-content {
+    width: 100%;
+    max-width: 900px;
+    height: 92vh;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+.pdf-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.pdf-modal-header h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pdf-modal-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.pdf-action-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.pdf-action-btn.download {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.pdf-action-btn.close {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+#pdf-modal-frame {
+    width: 100%;
+    flex: 1;
+    border: none;
+    background: #f8fafc;
 }
 
 /* ចំណងជើងបំបែកផ្នែកឯកសារ PDF */
@@ -943,8 +1168,13 @@ button.btn-secondary {
     .quote-banner:hover .quote-line { width: 140px; }
     .quote-sub { font-size: 0.76rem; padding: 5px 12px; }
     .login-card { padding: 20px 14px; }
+    .sub-category-grid { grid-template-columns: 1fr; }
     .exam-item-card { flex-direction: column; align-items: flex-start; }
     .btn-start-exam { width: 100%; }
+    .pdf-btn-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .btn-view-pdf, .btn-download-pdf { width: 100%; padding: 10px 8px; font-size: 0.85rem; }
+    .pdf-modal { padding: 6px; }
+    .pdf-modal-content { height: 96vh; border-radius: 12px; }
     .score-number { font-size: 2.7rem; }
     .stats-grid { grid-template-columns: 1fr; gap: 8px; }
     #back-to-top { bottom: 16px; right: 16px; width: 42px; height: 42px; }
